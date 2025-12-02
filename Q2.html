@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>معرفتك طــاقة</title>
+  <style>
+  
+ 
+    body {
+      font-family:MyCustomArabicFont, 'Arial';
+      direction: rtl;
+      text-align: center;
+      background-image: url('BG1.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+   
+	  height: 100vh;
+    }
+    h1 { color: #333;
+		
+		}
+ 
+    .number-button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #969595;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .question-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: inline-block;
+      text-align: right;
+    }
+	@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.question-box {
+  margin-top: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+  text-align: right;
+  animation: fadeInUp 0.6s ease-out;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.question-box:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+    .option { margin: 10px 0; }
+    .result { font-weight: bold; margin-top: 10px; font-size: 20px; }
+    .correct { color: green; }
+    .wrong { color: red; }
+    .timer { font-size: 18px; margin-top: 10px; color: #d9534f; }
+    #pauseButton {
+      margin-right: 10px;
+      padding: 5px 10px;
+      font-size: 16px;
+      background-color: #ffc107;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+	#timeDisplay {
+  font-family: 'Cairo', 'Tahoma', sans-serif;
+  font-size: 22px;
+  font-weight: bold;
+  color: #007bff;
+  background-color: #e0e0e0; /* لون رمادي فاتح */
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+  
+  <h1> المسابقة الثقافية " معرفتك طاقة "</h1>
+ <link href="https://fonts.googleapis.com/css?family=Cairo&display=swap" rel="stylesheet"></link>
+
+  <div id="buttons">
+    <button class="number-button" onclick="showQuestion(1)">1</button>
+    <button class="number-button" onclick="showQuestion(2)">2</button>
+    <button class="number-button" onclick="showQuestion(3)">3</button>
+	<button class="number-button" onclick="showQuestion(4)">4</button>
+	<button class="number-button" onclick="showQuestion(5)">5</button>
+	<button class="number-button" onclick="showQuestion(6)">6</button>
+	<button class="number-button" onclick="showQuestion(7)">7</button>
+	<button class="number-button" onclick="showQuestion(8)">8</button>
+	<button class="number-button" onclick="showQuestion(9)">9</button>
+	<button class="number-button" onclick="showQuestion(10)">10</button>
+	<button class="number-button" onclick="showQuestion(11)">11</button>
+    <button class="number-button" onclick="showQuestion(12)">12</button>
+    <button class="number-button" onclick="showQuestion(13)">13</button>
+	<button class="number-button" onclick="showQuestion(14)">14</button>
+	<button class="number-button" onclick="showQuestion(15)">15</button>
+	<button class="number-button" onclick="showQuestion(16)">16</button>
+	<button class="number-button" onclick="showQuestion(17)">17</button>
+	<button class="number-button" onclick="showQuestion(18)">18</button>
+	<button class="number-button" onclick="showQuestion(19)">19</button>
+	<button class="number-button" onclick="showQuestion(20)">20</button>
+	<button class="number-button" onclick="showQuestion(21)">21</button>
+	<button class="number-button" onclick="showQuestion(22)">22</button>
+    <button class="number-button" onclick="showQuestion(23)">23</button>
+    <button class="number-button" onclick="showQuestion(24)">24</button>
+	<button class="number-button" onclick="showQuestion(25)">25</button>
+	<button class="number-button" onclick="showQuestion(26)">26</button>
+	<button class="number-button" onclick="showQuestion(27)">27</button>
+	<button class="number-button" onclick="showQuestion(28)">28</button>
+	<button class="number-button" onclick="showQuestion(29)">29</button>
+	<button class="number-button" onclick="showQuestion(30)">30</button>
+
+	
+    <button class="number-button" id="resetButton" onclick="resetQuiz()" style="display:none;">🔄 إعادة الاختبار</button>
+  </div>
+
+  <div class="question-box" id="questionBox"></div>
+  <div class="timer" id="timerBox">
+    <span id="timeDisplay">الوقت المتبقي: 40 ثانية</span>
+    <button onclick="togglePause()" id="pauseButton" style="display:none;">⏸️طلب مساعدة</button>
+  </div>
+  <div class="result" id="resultBox"></div>
+
+  <audio id="correctSound" src="correct.mp3" preload="auto"></audio>
+  <audio id="wrongSound" src="wrong.mp3" preload="auto"></audio>
+
+  <script>
+    const questions = {
+      1: { text: "تعد الإصابة الأكثر خطورة في عمليات النفط والغاز: ", options: ["حالة علاج طبي", "عجز كلي دائم", "حالة عمل مقيدة", "فقدان أيام عمل"], correct: 1 },
+      2: { text: "ما هو الصخر الذي يحتوي على معدن الكروم؟", options: ["الدونيت", "الحجر الجيري ", "الدولوميت", "الرخام"], correct: 2 },
+      3: { text: "من هي الجهة المخولة بإدارة مخلفات المواد المشعة طبيعية المنشأ والتخلص منها نهائيا في قطاع النفط والغاز؟", options: ["شركة تنمية نفط عمان", "شركة بيئة", "وزارة الطاقة والمعادن","هيئة البيئة"], correct: 1 },
+	  4: { text: "ما هو الهدف البيئي الذي تسعى سلطنة عمان لتحقيقه بحلول عام 2050؟", options: ["الوصول إلى الحياد الصفري ", "تقليل الانبعاثات بنسبة 50%", "الحد من الحرق الروتيني للغاز", "انتاج الكهرباء من الطاقة المتجددة بنسبة 100%"], correct: 0 },
+	  5: { text: "عدد الدوائر الاقليمية التابعة للمديرية العامة للمعادن: ", options: ["4", "5", "6", "10"], correct: 1 },
+	  6: { text: "جميع المؤشرات التالية هي ضمن معيار التحول الرقمي في الاداء المؤسسي ما عدا:", options: ["تحسين الاستراتيجية وثقافة المؤسسة ", "ضبط الاداء المالي ", "تحسين التمكين الرقمي ", "تحسين تجربة المستخدم"], correct: 1 },
+	  7: { text: "تصريح التفجير في قطاع التعدين يتطلب موافقة من:", options: ["شرطة عمان السلطانية وهيئة البيئة ", "شرطة عمان السلطانية  ووزارة الدفاع ", "شرطة عمان السلطانية وهيئة البيئة ووزارة التراث والسياحة ", "	شرطة عمان السلطانية  ووزارة الطاقة والمعادن"], correct: 3 },
+	  8: { text: "كم تبلغ مساحة المناطـق الرئيسـية المخصصة للطاقـة المتجـددة ومشاريع الهيدروجين؟", options: ["65,000 كيلومتر مربع", "50,000 كيلومتر مربع", "30,000 كيلومتر مربع", "20,000 كيلومتر مربع"], correct: 0 },
+	  9: { text: "المحاجر في محافظة مسندم تتبع إداريًا دائرة المعادن في:", options: ["صحار", "البريمي", "خصب", "صور"], correct: 1 },
+	  10: { text: "	يعد مشروع ( مرآة) أول مشروع في الشرق الأوسط يطبق تقنية الإستخلاص المعزز للنفط (EOR  ) لأنتاج النفط الثقيل. في أي من الحقول الآتية تم تنفيذ هذا المشروع؟", options: ["امل", "يبال", "هرويل", "قرن علم"], correct: 0 },
+	  11: { text: "ما هي المعادن المصاحبة عادةً لخام النحاس ؟", options: ["	الذهب", "المنجنيز ", "الرصاص","الالمنيوم"], correct: 0 },
+	  12: { text: "	متى متوقع الانتهاء من مشروع الربط الكهربائي بين شمال سلطنة ُُعمان وجنوبها المرحلة الثانية ( الدقم- الجنوب) ؟", options: ["نهاية ديسمبر 2025", " في ديسمبر 2026", "الربع الاول من 2027", "الربع الثالث من 2027"], correct: 1 },
+	  13: { text: "في أي ولاية يتركز خام اللاترايت في سلطنة عُمان؟", options: ["ابراء", "صور", "سمائل", "صلاله"], correct: 0 },
+	  14: { text: "ما اسم ثاني أكبر حقل غاز اكتشفته شركة BP بعد خزّان؟", options: ["غزير", "كثير", "ربّاب", "مبروك"], correct: 0 },
+	  15: { text: "	ما هو الخام الذي لا تُستخدم فيه عمليات التفجير أثناء تعدينه؟", options: ["الرخام", "	الجابرو", "النحاس", "اللاترايت"], correct: 0 },
+	  16: { text: "ما هو القسم المعني بتقييم الدراسات التنقيبية الجيولوجية في قطاع المعادن؟", options: ["قسم المسوحات ونظم المعلومات الجغرافية ", "قسم الاشراف الفني والدراسات ", "قسم تنظيم عمليات التعدين ", "قسم الاتاوة والتصدير "], correct: 1 },
+	  17: { text: "	ما الجهاز المستخدم لمسح المواقع التعدينية أثناء الزيارات التفتيشية؟", options: ["GPS", "الطائرات المسيّرة (Drones)","جهاز  RTK","لا شيء مما ذكر"], correct: 0 },
+	  18: { text: "	كم حجم الأنتاج الاجمالي من الطاقة النظيفة في مشروع رياح 1 ورياح 2 لطاقة الرياح ميجاوات؟", options: ["200 ميجاوات", "	70 ميجاوات", "350 ميجاوات", "750 ميجاوات"], correct: 0 },
+	  19: { text: "ما هو رقم منطقة الامتياز لشركة تنمية نفط عمان (PDO):", options: ["6", "61", "5","3 & 4"], correct: 0 },
+	  20: { text: "أين يقع مشروع رياح 1 ورياح 2 ؟", options: ["الدقم قرب رأس مدركة في منطقة الدقم الاقتصادي", "	محوت بمحافظة الوسطى", "ادم في محافظة الظاهرة", "حقلي أمين ونمر الغربي في جنوب عمان"], correct: 3 },
+	  21: { text: "أين تقع مناجم النحاس المرخّصة في سلطنة عُمان؟", options: ["جنوب عمان " ,"شمال عمان", "المناطق الحدودية لعمان ", "المناطق البحرية"], correct: 1 },
+	  22: { text: "متى تم الإعلان رسميًا عن إنشاء مركز الحياد الصفري Oman Net Zero Center  في سلطنة عُمان؟", options: ["ديسمبر 2024 ", "مايو 2025 – خلال منتدى أسبوع الاستدامة في عُمان Oman Sustainability Week", "أكتوبر 2022 – مع كشف خطة الحياد الصفري الوطنية", "يوليو 2025 – أثناء اجتماعات قمة المناخ العُمانية"], correct: 0 },
+	  23: { text: "ما هي الصناعات المرتبطة باستخدام معدن الكاولين؟", options: ["خيوط الاقمشة", "الاطارات", "اقلام السبورة", "الاوراق"], correct: 3 },
+	  24: { text: "ما هي اجمالي السعة التشغيلية المتوقعة لمشروعي منح 1 ومنح 2 للطاقة الشمسية في ولاية منح؟", options: ["سعة إجمالية 2,000 ميجاواط ", "سعة إجمالية 1,000 ميجاواط ", "سعة إجمالية 500 ميجاواط", "سعة إجمالية 1,200 ميجاواط"], correct: 1 },
+	  25: { text: "ما هو النظام المستخدم في إعداد الخرائط بوزارة الطاقة والمعادن في سلطنة عُمان؟", options: ["نظام كلارك Clark", "نظام WGS-84 ", "نظام ميركاتور", "النظام المحلي العماني"], correct: 1 },
+	  26: { text: "أكثر الطبقات الجيولوجية إنتاجًا في عمان هي:", options: ["ناطح", "شعيبة", "غريف", "خف"], correct: 2 },
+	  27: { text: "كم يبلغ عدد المناطق الرئيسية المخصصة للطاقة المتجددة والهيدروجين في سلطنة عُمان، وما هي المساحة الإجمالية التي تغطيها؟", options: ["4 مناطق – بمساحة 45,000 كيلومتر مربع", "	6 مناطق – بمساحة 65,000 كيلومتر مربع ", "8 مناطق – بمساحة 80,000 كيلومتر مربع", "	5 مناطق – بمساحة 50,000 كيلومتر مربع"], correct: 1 },
+	  28: { text: "كل ما يلي هو أحد معايير أوبال الموحدة في قطاع الطاقة ما عدا؟", options: ["السلامة على الطريق", "سكنات العاملين", "إدارة الاجهاد الحراري", "التحكم بإنبعاثات غازات الاحتباس الحراري"], correct: 3 },
+	  29: { text: "من خلال أي من البورصات التالية يتم تداول وتسعير النفط الخام العماني؟", options: ["بورصة نيويورك التجارية NYMEX", "بورصة شيكاغو التجارية CME", "بورصة دبي للطاقة DME ", "بورصة إنتركونتيننتال ICE"], correct: 2 },
+	  30: { text: "متى تم تدشين منصة تجاوب؟", options: ["يناير 2024", "أبريل 2025", "أكتوبر 2024", "فبراير 2025 "], correct: 3 }
+    };
+
+    
+    let answered = {};
+    let timer;
+    let timeLeft = 40;
+    let isPaused = false;
+
+    function showQuestion(num) {
+      clearInterval(timer);
+      timeLeft = 40;
+      isPaused = false;
+      document.getElementById("timeDisplay").innerText = `الوقت المتبقي: ${timeLeft} ثانية`;
+      document.getElementById("pauseButton").innerText = "⏸️طلب مساعدة";
+      document.getElementById("pauseButton").style.display = "inline-block";
+	  document.getElementById("questionBox").style.display = "inline-block"
+
+      if (answered[num]) {
+        document.getElementById("resultBox").innerHTML = "✅ لقد أجبت على هذا السؤال مسبقًا.";
+        document.getElementById("resultBox").className = "result correct";
+        return;
+      }
+
+      const q = questions[num];
+      let html = `<h2>${q.text}</h2><form id="quizForm">`;
+      q.options.forEach((opt, i) => {
+        html += `<div class="option"><input type="radio" name="answer" value="${i}" id="opt${i}">
+                 <label for="opt${i}">${opt}</label></div>`;
+      });
+      html += `<button type="button" onclick="checkAnswer(${num})">تحقق من الإجابة</button></form>`;
+      document.getElementById("questionBox").innerHTML = html;
+      document.getElementById("resultBox").innerHTML = "";
+      document.getElementById("resultBox").className = "result";
+
+      timer = setInterval(() => {
+        if (!isPaused) {
+          timeLeft--;
+          document.getElementById("timeDisplay").innerText = `الوقت المتبقي: ${timeLeft} ثانية`;
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            document.getElementById("timeDisplay").innerText = "⏰ انتهى الوقت!";
+            document.getElementById("pauseButton").style.display = "none";
+            document.getElementById("quizForm").querySelectorAll("input, button").forEach(el => el.disabled = true);
+            document.getElementById("resultBox").innerHTML = "❌ لم يتم الإجابة في الوقت المحدد.";
+            document.getElementById("resultBox").className = "result wrong";
+            answered[num] = true;
+            document.querySelector(`#buttons button:nth-child(${num})`).style.display = "none";
+            if (Object.keys(answered).length === Object.keys(questions).length) {
+              document.getElementById("resetButton").style.display = "inline-block";
+            }
+          }
+        }
+      }, 1000);
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      const btn = document.getElementById("pauseButton");
+      btn.innerText = isPaused ? "▶️ استئناف" : "⏸️طلب مساعدة";
+    }
+
+    function checkAnswer(num) {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      const resultBox = document.getElementById("resultBox");
+      if (!selected) {
+        resultBox.innerHTML = "يرجى اختيار إجابة أولاً.";
+        resultBox.className = "result";
+        return;
+      }
+
+      const correct = questions[num].correct;
+      if (parseInt(selected.value) === correct) {
+        resultBox.innerHTML = "✅ إجابة صحيحة!";
+        resultBox.className = "result correct";
+        document.getElementById("correctSound").play();
+        answered[num] = true;
+      } else {
+        resultBox.innerHTML = "❌ إجابة خاطئة. حاول مرة أخرى.";
+        resultBox.className = "result wrong";
+        document.getElementById("wrongSound").play();
+        answered[num] = true;
+      }
+	document.getElementById("questionBox").style.display = "none";
+      document.querySelector(`#buttons button:nth-child(${num})`).style.display = "none";
+      document.getElementById("pauseButton").style.display = "none";
+
+      if (Object.keys(answered).length === Object.keys(questions).length) {
+        document.getElementById("resetButton").style.display = "inline-block";
+      }
+
+      clearInterval(timer);
+      document.getElementById("timeDisplay").innerText = "";
+	  
+
+
+    }
+
+   
+
+    function resetQuiz() {
+    
+      answered = {};
+      
+      document.getElementById("questionBox").innerHTML = "";
+      document.getElementById("resultBox").innerHTML = "";
+      document.getElementById("timeDisplay").innerText = "";
+      document.getElementById("pauseButton").style.display = "none";
+
+      const buttons = document.querySelectorAll("#buttons button");
+      buttons.forEach((btn, index) => {
+        if (index < Object.keys(questions).length) {
+          btn.style.display = "inline-block";
+        }
+      });
+
+      document.getElementById("resetButton").style.display = "none";
+	  
+    }
+  </script>
+
+</body>
+</html>
